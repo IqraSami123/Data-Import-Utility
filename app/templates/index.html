@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Import Utility</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>.file-input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.browse-button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}</style>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Data Import Utility</h1>
+    </header>
+
+    <section class="upload-card" aria-labelledby="upload-title">
+      <div id="alert" class="alert hidden" role="alert" aria-live="assertive"></div>
+      <div id="success" class="success hidden" role="status" aria-live="polite"></div>
+      <form id="import-form" novalidate>
+        <h2 id="upload-title">Upload employee records</h2>
+        <p class="form-help">Supported formats: CSV, XLS and XLSX. Maximum size: 10 MB.</p>
+        <input id="file" class="file-input" type="file" accept=".csv,.xlsx,.xls" aria-describedby="file-name">
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose a file or drop it here">
+          <div class="upload-icon" aria-hidden="true">↑</div>
+          <strong>Drag and drop your file here</strong>
+          <span>or</span>
+          <label id="browse" class="browse-button" for="file">Browse files</label>
+        </div>
+        <p class="file-name" aria-live="polite"><span class="file-name-label">Selected File:</span> <span id="file-name">No file selected</span></p>
+        <button id="submit" class="submit-button" type="submit">Upload and validate</button>
+      </form>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="summary" id="summary"></div>
+      <div class="tables">
+        <article class="table-card valid">
+          <div class="table-heading"><h2>Valid Records</h2><span id="valid-count"></span></div>
+          <div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Salary</th></tr></thead><tbody id="valid-body"></tbody></table></div>
+        </article>
+        <article class="table-card invalid">
+          <div class="table-heading"><h2>Invalid Records</h2><span id="invalid-count"></span></div>
+          <div class="scroll"><table><thead><tr><th>Row Number</th><th>Reason</th><th>Original Data</th></tr></thead><tbody id="invalid-body"></tbody></table></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
